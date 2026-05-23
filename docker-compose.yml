@@ -1,0 +1,34 @@
+version: '3'
+
+services:
+
+  mysql:
+
+    image: mysql:8.0
+
+    container_name: mysqlCRUD
+
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: base_empleados
+
+    ports:
+      - "3307:3306"
+
+    volumes:
+      - volumenBD:/var/lib/mysql
+
+  nodeapp:
+
+    build: .
+
+    container_name: appCRUD
+
+    ports:
+      - "3000:3000"
+
+    depends_on:
+      - mysql
+
+volumes:
+  volumenBD:
